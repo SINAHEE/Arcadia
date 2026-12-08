@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아르카디아 제국</title>
+<meta name="claude:search" content="판타지 세계관 아르카디아 제국을 소개하는 공식 홈페이지 스타일의 사이트. 다섯 권역과 제국의 질서, 여섯 기둥 인물 소개, 남부제독과 제국 해군, 인물 관계를 한 페이지로 스크롤하며 읽는다. 대리석 기둥과 금빛 태양, 깊은 청록을 쓴 게임·웹소설 세계관 소개 페이지 같은 모습.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Pinyon+Script&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+/* VOICE: 제국의 공식 연대기, 격조 있고 절제된 문장
+   IDEA: 여섯 기둥이 떠받치는 신전 정면, 그 아래 펼쳐지는 제국의 기록
+   PICTURE: 금빛 태양을 인 여섯 기둥의 신전, 기둥마다 주인의 빛깔
+   COLOUR and TYPE: 깊은 청록 밤하늘, 대리석 상아, 태양 훈장의 금 / Noto Serif KR + Cinzel + Pretendard
+   LAYOUT: 풀블리드 히어로, 띠처럼 이어지는 장, 기둥 선택 쇼케이스, 해군 장은 청록 띠 */
+:root{color-scheme:light dark;--bg:light-dark(#f9f2e8,#150a0f);--paper:light-dark(#fffaf3,#211219);--ink:light-dark(#2c1620,#f4eae3);--mute:light-dark(#7a6068,#c3acaf);--line:light-dark(#ead8bf,#3d2632);--teal:light-dark(#1d5c66,#7cc3c4);--gold:light-dark(#a07a2a,#e3c47a);--deep:#0e2e33;--deep2:#0a2226}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,h4{font-family:"Noto Serif KR",serif;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0 0 .9em}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.lat{font-family:Cinzel,serif;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(10,34,38,.94);backdrop-filter:blur(8px);color:#e9efe9;display:flex;align-items:center;gap:18px;padding:0 max(5vw,18px);height:60px}
+.nav b{font-family:Cinzel,serif;font-size:18px;color:#e2c271;flex:none}
+.nav div{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.nav a{flex:none;color:#cddbd7;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+@media(max-width:560px){.nav b{display:none}.nav div{margin-left:0}}
+</style>
+<nav class="nav"><b>ARCADIA</b><div><a href="#world">세계관</a><a href="#pillars">여섯 기둥</a><a href="#navy">제국 해군</a><a href="#people">남부의 사람들</a><a href="#bonds">관계</a></div></nav>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 70% 0%,#174a50 0%,var(--deep) 45%,var(--deep2) 100%);color:#eef2ee;padding:clamp(40px,6vw,80px) max(5vw,18px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:end}
+.hero .lat{color:#e2c271;font-size:clamp(15px,1.6vw,18px);margin:0 0 12px}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:900;color:#fff;line-height:1.02}
+.hero .sub{font-family:"Noto Serif KR",serif;font-size:clamp(18px,2vw,22px);color:#e6d7ae;margin:18px 0 14px}
+.hero p.lead{color:#bccfcb;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 clamp(36px,6vw,80px)}
+.cta a{text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:16px;min-height:48px;display:flex;align-items:center}
+.cta a:first-child{background:#e2c271;color:#1b1608}
+.cta a:last-child{border:1px solid rgba(255,255,255,.35);color:#fff}
+.temple{width:100%;height:auto;display:block}
+.temple .glow{animation:pulse 5s ease-in-out infinite;transform-origin:300px 92px}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.08)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cta{margin-bottom:10px}}
+</style>
+<header class="hero">
+  <div class="spark" aria-hidden="true"><i style="left:8%;top:18%"></i><i style="left:22%;top:72%;animation-delay:1.2s"></i><i style="left:35%;top:12%;animation-delay:2.1s"></i><i style="left:48%;top:44%;animation-delay:.6s"></i><i style="left:58%;top:8%;animation-delay:2.8s"></i><i style="left:66%;top:62%;animation-delay:1.6s"></i><i style="left:78%;top:22%;animation-delay:.3s"></i><i style="left:88%;top:52%;animation-delay:2.4s"></i><i style="left:94%;top:14%;animation-delay:1s"></i><i style="left:14%;top:46%;animation-delay:3.1s"></i><i style="left:72%;top:84%;animation-delay:.9s"></i><i style="left:42%;top:86%;animation-delay:1.9s"></i><b style="left:12%;animation-delay:0s"></b><b style="left:34%;animation-delay:4s"></b><b style="left:61%;animation-delay:2s"></b><b style="left:83%;animation-delay:6s"></b><b style="left:50%;animation-delay:8s"></b></div>
+  <div class="wrap">
+    <div>
+      <p class="lat">The Empire of Arcadia</p>
+      <h1>아르카디아 제국</h1>
+      <p class="sub">여섯 기둥이 떠받치는 대륙의 패권국</p>
+      <p class="lead">황제의 이름 아래 다섯 권역이 하나로 묶인 나라. 눈부신 귀족 문화와 마법 문명이 꽃피는 이면에서, 황실과 귀족, 군부와 마탑, 신전이 서로를 겨눈 채 제국의 균형을 지탱하고 있습니다.</p>
+      <div class="cta"><a href="#world">세계관 둘러보기</a><a href="#pillars">여섯 기둥 만나기</a></div>
+    </div>
+    <svg class="temple" viewBox="0 0 600 430" role="img" aria-label="금빛 태양 아래 여섯 기둥이 늘어선 신전">
+      <defs>
+        <linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#d9c3ad"/><stop offset=".35" stop-color="#fffaf2"/><stop offset=".7" stop-color="#f1e3d2"/><stop offset="1" stop-color="#bfa08a"/></linearGradient>
+        <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed2"/><stop offset=".5" stop-color="#e3c47a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+        <radialGradient id="sg"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#e2c271" stop-opacity=".55"/><stop offset="1" stop-color="#e2c271" stop-opacity="0"/></radialGradient>
+        <g id="col"><rect x="-19" y="0" width="38" height="196" fill="url(#mb)"/><path d="M-10 4v188M0 4v188M10 4v188" stroke="#9fb0ab" stroke-width="1" opacity=".7"/><rect x="-27" y="-14" width="54" height="14" rx="2" fill="url(#st)"/><rect x="-24" y="196" width="48" height="10" fill="url(#st)"/></g>
+      </defs>
+      <g transform="translate(300 230)" fill="none" stroke="#e3c47a" opacity=".5"><circle r="196" stroke-width="1.5"/><circle r="182" stroke-width=".8"/><g id="pt"><path d="M0-182 Q22-120 0-60 Q-22-120 0-182Z" stroke-width="1"/></g><use href="#pt" transform="rotate(30)"/><use href="#pt" transform="rotate(60)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(-30)"/><use href="#pt" transform="rotate(-60)"/><use href="#pt" transform="rotate(-90)"/></g>
+      <circle class="glow" cx="300" cy="92" r="120" fill="url(#sg)"/>
+      <g fill="#fff" opacity=".55"><circle cx="60" cy="40" r="1.4"/><circle cx="120" cy="90" r="1"/><circle cx="520" cy="54" r="1.6"/><circle cx="470" cy="120" r="1"/><circle cx="560" cy="160" r="1.2"/><circle cx="34" cy="150" r="1"/></g>
+      <path d="M90 150 L300 62 L510 150Z" fill="url(#st)"/>
+      <path d="M118 144 L300 74 L482 144Z" fill="#c6d0cb"/>
+      <g transform="translate(300 116)"><circle r="20" fill="#e2c271"/><g stroke="#e2c271" stroke-width="3" stroke-linecap="round"><path d="M0-27v-7M0 27v7M27 0h7M-27 0h-7M19-19l5-5M-19 19l-5 5M19 19l5 5M-19-19l-5-5"/></g></g>
+      <rect x="80" y="150" width="440" height="22" fill="url(#st)"/>
+      <rect x="80" y="172" width="440" height="6" fill="#8fa29d"/>
+      <g transform="translate(0 192)">
+        <use href="#col" x="122"/><use href="#col" x="193"/><use href="#col" x="264"/><use href="#col" x="336"/><use href="#col" x="407"/><use href="#col" x="478"/>
+      </g>
+      <g><circle cx="122" cy="185" r="5" fill="#3e5f86"/><circle cx="193" cy="185" r="5" fill="#2a8a8a"/><circle cx="264" cy="185" r="5" fill="#b9792f"/><circle cx="336" cy="185" r="5" fill="#6a7fd0"/><circle cx="407" cy="185" r="5" fill="#d8b24f"/><circle cx="478" cy="185" r="5" fill="#b3263f"/></g>
+      <g fill="none" stroke="#e3c47a" stroke-width="2.2"><path d="M122 206 Q157 240 193 206 Q228 240 264 206 Q300 240 336 206 Q371 240 407 206 Q442 240 478 206"/></g>
+      <g fill="#d9768f"><circle cx="157" cy="223" r="5"/><circle cx="228" cy="223" r="5"/><circle cx="300" cy="223" r="6"/><circle cx="371" cy="223" r="5"/><circle cx="442" cy="223" r="5"/></g>
+      <g fill="#f3b8c6"><circle cx="155" cy="221" r="2"/><circle cx="226" cy="221" r="2"/><circle cx="298" cy="221" r="2.4"/><circle cx="369" cy="221" r="2"/><circle cx="440" cy="221" r="2"/></g>
+      <rect x="66" y="398" width="468" height="12" fill="url(#st)"/><rect x="50" y="410" width="500" height="20" fill="#7a5a26"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+#world{background:var(--bg)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;margin-bottom:clamp(32px,5vw,56px);align-items:end}
+.sh .lat{color:var(--gold);font-size:16px;margin:0 0 8px}
+.sh h2{font-size:clamp(32px,4.4vw,48px)}
+.sh p{color:var(--mute);margin:0}
+@media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}}
+.regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.rg{background:var(--paper);padding:26px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.rg i{display:block;width:40px;height:4px;border-radius:2px;background:var(--rc)}
+.rg h3{font-size:24px}
+.rg .who{font-size:14px;color:var(--rc);font-weight:700;margin:0}
+.rg p{font-size:15.5px;margin:0;color:var(--ink)}
+@media(max-width:1000px){.regions{grid-template-columns:repeat(2,minmax(0,1fr))}.rg:first-child{grid-column:1/-1}}
+@media(max-width:560px){.regions{grid-template-columns:minmax(0,1fr)}}
+.order{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px)}
+.order h3{font-size:20px;margin-bottom:10px;padding-top:16px;border-top:2px solid var(--ink)}
+.order p{font-size:15.5px;color:var(--mute);margin:0}
+@media(max-width:860px){.order{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.order{grid-template-columns:minmax(0,1fr)}}
+.capital{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.capital .tx{padding:clamp(24px,4vw,44px)}
+.capital h3{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.capital .lat{color:var(--gold);margin:0 0 6px;font-size:15px}
+.capital ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.capital li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;font-size:15.5px}
+.capital li b{font-family:"Noto Serif KR",serif}
+.capital svg{width:100%;height:100%;min-height:280px;display:block;background:#123a40}
+@media(max-width:820px){.capital{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="world">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="lat">World</p><h2>다섯 권역, 하나의 제국</h2></div>
+      <p>아르카디아는 황제가 군사·행정·외교·사법의 최종 권한을 쥔 봉건 군주국입니다. 각지의 영주와 기사단은 충성을 서약하는 대가로 영지를 다스리지만, 자치를 넓히려는 지방과 이를 누르려는 황실 사이의 긴장은 한순간도 풀린 적이 없습니다.</p>
+    </div>
+    <div class="regions">
+      <article class="rg" style="--rc:#b3263f"><i></i><h3>중앙</h3><p class="who">황도 아우렐리아 · 황실과 성기사단</p><p>황궁과 대귀족의 저택, 대성당이 모인 권력의 심장. 초대장 한 장, 춤 한 곡에도 계산이 깔린 사교계가 제국의 정치를 움직입니다.</p></article>
+      <article class="rg" style="--rc:#3e5f86"><i></i><h3>북부</h3><p class="who">프로스트샤이어 · 레이븐크레스트 대공가</p><p>한 해의 절반이 겨울인 만년설의 땅. 국경 너머 마물을 막아 서는 제국 최강의 육군과, 무기를 만드는 철과 광물이 이곳에서 납니다.</p></article>
+      <article class="rg" style="--rc:#2a8a8a"><i></i><h3>남부</h3><p class="who">군항 벨마르 · 상업항 솔렌</p><p>온화한 기후와 긴 해안선, 부가 넘치는 항구 도시들. 바다 건너의 물건과 유행, 소식이 가장 먼저 닿는 제국의 금고입니다.</p></article>
+      <article class="rg" style="--rc:#b9792f"><i></i><h3>서부</h3><p class="who">협곡 요새 · 용병 길드</p><p>황무지와 깊은 협곡 사이에 요새 도시가 들어선 땅. 혈통보다 실력, 맹세보다 계약이 앞서는 용병들의 세계입니다.</p></article>
+      <article class="rg" style="--rc:#6a7fd0"><i></i><h3>동부</h3><p class="who">마나 지대 · 동부 마탑</p><p>고대 유적과 마력 광맥 위에 세워진 거대한 마탑. 제국 최고의 마법사들이 모여 황실조차 함부로 손대지 못하는 힘을 쌓아 갑니다.</p></article>
+    </div>
+
+    <div class="order">
+      <div><h3>황제와 황실</h3><p>황제의 칙령은 제국 어디서나 법보다 앞섭니다. 작위를 내리고 거두는 일, 영지를 나누는 일, 전쟁을 선포하는 일이 모두 황제의 손에 있습니다. 다만 여섯 기둥과 대귀족, 마탑과 신전의 무게를 헤아리지 않는 황제는 없습니다.</p></div>
+      <div><h3>황위 계승</h3><p>제국의 공식 계승자는 황태녀 이네스 드 아르카디아. 차기 황제의 곁으로 귀족들이 모여들며 지지와 견제의 선이 갈리고, 그녀의 혼인은 제국 최대의 정략혼으로 여겨집니다.</p></div>
+      <div><h3>귀족과 정략혼</h3><p>작위는 대공, 공작, 후작, 백작, 자작, 남작의 순. 혼인은 가문을 잇는 가장 확실한 동맹이며, 사교 시즌의 무도회에서 누구와 춤을 추었는지는 다음 날 곧 정치적 신호가 됩니다.</p></div>
+      <div><h3>마법과 신성력</h3><p>마나를 다스려 현상을 일으키는 마법, 신앙과 축복으로 깃드는 신성력. 두 힘은 근원이 달라 마탑과 신전 사이에는 협력과 긴장이 늘 함께합니다. 검과 마법을 모두 쓰는 마검사는 손에 꼽을 만큼 드뭅니다.</p></div>
+      <div><h3>마물과 군사</h3><p>국경 너머 미지의 땅에서 넘어오는 마물은 겨울이 깊을수록 잦아집니다. 북부는 육지를, 남부는 바다를, 서부는 용병을, 동부는 마법을 맡지만 전시의 지휘권을 두고는 서로 양보하지 않습니다.</p></div>
+      <div><h3>경제와 화폐</h3><p>북부의 광물, 남부의 무역과 금융, 서부의 무기, 동부의 마도구, 그리고 이 모두를 소비하는 중앙. 1금화는 100은화, 1은화는 100동화이며, 금화는 귀족과 대상인의 거래에서나 오갑니다.</p></div>
+    </div>
+
+    <div class="capital">
+      <div class="tx">
+        <p class="lat">Aurelia</p>
+        <h3>황도 아우렐리아</h3>
+        <p>제국의 정치와 외교, 사교가 모두 이 도시에서 시작됩니다. 사교 시즌이면 지방 귀족들까지 몰려들어 연회와 무도회가 끊이지 않습니다.</p>
+        <ul>
+          <li><b>발레리온 궁</b><span>황제와 황실이 머무는 황궁</span></li>
+          <li><b>대알현실</b><span>공식 알현이 열리는 곳</span></li>
+          <li><b>거울의 홀</b><span>무도회와 연회의 무대</span></li>
+          <li><b>백석 정원</b><span>황궁의 흰 돌 정원</span></li>
+          <li><b>왕관 광장</b><span>황도의 한가운데</span></li>
+          <li><b>서관 지구</b><span>귀족 저택이 늘어선 거리</span></li>
+          <li><b>금세공 거리</b><span>상점과 공방이 모인 거리</span></li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 400 320" role="img" aria-label="밤의 황궁 실루엣">
+        <circle cx="300" cy="80" r="36" fill="#e2c271" opacity=".9"/>
+        <path d="M0 250 L0 200 L40 200 L40 170 L60 150 L80 170 L80 200 L120 200 L120 150 L140 120 L160 150 L160 190 L180 190 L180 120 L200 70 L220 120 L220 190 L240 190 L240 150 L260 120 L280 150 L280 200 L320 200 L320 170 L340 150 L360 170 L360 200 L400 200 L400 250Z" fill="#0b2428"/>
+        <g fill="#e2c271" opacity=".8"><rect x="194" y="140" width="12" height="18" rx="6"/><rect x="134" y="165" width="10" height="14" rx="5"/><rect x="256" y="165" width="10" height="14" rx="5"/><rect x="56" y="175" width="8" height="12" rx="4"/><rect x="336" y="175" width="8" height="12" rx="4"/></g>
+        <rect x="0" y="250" width="400" height="70" fill="#081b1e"/>
+        <path d="M0 262 H400" stroke="#2f6e72" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+#pillars{background:var(--deep2);color:#eef2ee}
+#pillars .sh p{color:#a9bdb9}
+#pillars .sh .lat{color:#e2c271}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.pick button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#cfdcd8;padding:16px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font:600 14px Pretendard,sans-serif;min-height:44px;transition:background .2s,border-color .2s}
+.pick button svg{width:40px;height:40px}
+.pick button[aria-selected=true]{background:var(--pc);border-color:var(--pc);color:#fff}
+.pick button:focus-visible{outline:2px solid #e2c271;outline-offset:2px}
+@media(max-width:760px){.pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:20px;overflow:hidden;background:#112c31;border:1px solid rgba(255,255,255,.08)}
+.crest{background:radial-gradient(90% 80% at 50% 30%,var(--pc),#0a2226 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px;gap:18px;min-height:340px}
+.crest svg{width:min(62%,220px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+.crest .q{font-family:"Noto Serif KR",serif;font-size:clamp(17px,1.8vw,20px);text-align:center;color:#fff;max-width:18em;margin:0}
+.info{padding:clamp(24px,4vw,44px)}
+.info .role{color:#e2c271;font-weight:700;margin:0 0 6px;font-size:15px}
+.info h3{font-size:clamp(32px,4vw,44px);color:#fff}
+.info .lat{color:#9fb6b1;font-size:17px;margin:6px 0 20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:1px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.facts div{background:#112c31;padding:10px 14px}
+.facts dt{font-size:13px;color:#8fa6a1}.facts dd{margin:0;font-weight:600;color:#fff;font-size:15.5px}
+.info p{color:#d3dfdb;font-size:16.5px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.crest{min-height:260px}}
+</style>
+<section class="band" id="pillars">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="lat">The Six Pillars</p><h2>제국의 여섯 기둥</h2></div>
+      <p>공식 관직은 아닙니다. 제국을 떠받치는 여섯 권력자를 사람들은 그렇게 부릅니다. 제국이 흔들릴 때는 어깨를 맞대지만, 평소에는 저마다의 이해를 따라 서로를 견제합니다. 황제는 그 위에서 어느 기둥도 지나치게 굵어지지 않도록 균형을 잡습니다.</p>
+    </div>
+    <div class="pick" id="pick" role="tablist" aria-label="여섯 기둥"></div>
+    <div class="stage" id="stage" role="tabpanel"></div>
+  </div>
+</section>
+
+<style>
+#navy{background:var(--bg)}
+.adm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(56px,7vw,96px)}
+.adm .seal{background:var(--deep);border-radius:20px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.adm .seal svg{width:78%;height:auto}
+.adm .role{color:var(--gold);font-weight:700;margin:0 0 6px}
+.adm h2{font-size:clamp(36px,5vw,56px)}
+.adm .lat{color:var(--mute);font-size:18px;margin:6px 0 22px}
+.adm dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px 20px;margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.adm dt{font-size:13px;color:var(--mute)}.adm dd{margin:0;font-weight:700;font-family:"Noto Serif KR",serif}
+@media(max-width:820px){.adm{grid-template-columns:minmax(0,1fr)}.adm .seal{aspect-ratio:16/10}.adm .seal svg{width:auto;height:84%}}
+.fleet{display:grid;gap:14px;margin-bottom:clamp(56px,7vw,96px)}
+.fleet .top{background:var(--deep);color:#fff;border-radius:16px;padding:22px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.fleet .top h3{font-size:24px}.fleet .top span{color:#a9c1bc}
+.fleet .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fl{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:22px}
+.fl h4{font-size:20px;margin-bottom:4px}
+.fl .cmd{color:var(--teal);font-weight:700;font-size:15px;margin:0 0 10px}
+.fl p{font-size:15.5px;color:var(--mute);margin:0}
+@media(max-width:760px){.fleet .row{grid-template-columns:minmax(0,1fr)}}
+.ship{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:var(--deep);color:#eef2ee;border-radius:20px;overflow:hidden;margin-bottom:clamp(56px,7vw,96px)}
+.ship svg{width:100%;height:100%;min-height:280px;display:block}
+.ship .tx{padding:clamp(24px,4vw,44px)}
+.ship .lat{color:#e2c271;margin:0 0 6px}
+.ship h3{font-size:clamp(28px,3.4vw,38px);color:#fff;margin-bottom:14px}
+.ship p{color:#c9d8d4;font-size:16px}
+@media(max-width:820px){.ship{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-bottom:clamp(56px,7vw,96px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.h3s{font-size:clamp(24px,2.8vw,30px);margin-bottom:18px}
+.day{list-style:none;padding:0;margin:0}
+.day li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.day time{font-family:"Noto Serif KR",serif;font-weight:700;font-size:20px;color:var(--teal);white-space:nowrap;line-height:1.3}
+.rank{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:6px}
+.rank li{display:flex;align-items:center;gap:12px;font-size:16px}
+.rank li i{display:flex;gap:3px;width:64px;flex:none;justify-content:flex-end}
+.rank li i b{width:5px;height:16px;background:var(--gold);border-radius:1px}
+.flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flags figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+.flags svg{width:100%;height:auto;display:block;border-radius:4px}
+.flags figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.flags figcaption b{color:var(--ink);display:block;font-family:"Noto Serif KR",serif;font-size:16px}
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(56px,7vw,96px)}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.pc h4{font-size:20px;margin-bottom:8px}
+.pc p{font-size:15.5px;color:var(--mute);margin:0}
+@media(max-width:860px){.places{grid-template-columns:minmax(0,1fr)}}
+.sea{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.sea svg{width:100%;height:auto;display:block;background:#15565b}
+.sea .tx{padding:clamp(22px,3vw,36px)}
+.sea dl{margin:0;display:grid;gap:12px}
+.sea dt{font-family:"Noto Serif KR",serif;font-weight:700}.sea dd{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.sea{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="navy">
+  <div class="wrap">
+    <div class="adm">
+      <div class="seal">
+        <svg viewBox="0 0 240 240" role="img" aria-label="제국 해군 문장: 금빛 닻 위의 태양">
+          <circle cx="120" cy="120" r="104" fill="#17575b" stroke="#e2c271" stroke-width="3"/>
+          <circle cx="120" cy="120" r="92" fill="none" stroke="#e2c271" stroke-width="1" opacity=".6"/>
+          <g fill="none" stroke="#e2c271" stroke-width="9" stroke-linecap="round"><path d="M120 92 V190"/><path d="M90 108 H150"/><path d="M70 160 Q78 194 120 194 Q162 194 170 160"/></g>
+          <path d="M60 162 l12 -8 4 14z M180 162 l-12 -8 -4 14z" fill="#e2c271"/>
+          <circle cx="120" cy="70" r="20" fill="#e2c271"/>
+          <g stroke="#e2c271" stroke-width="4" stroke-linecap="round"><path d="M120 40v-8M120 100v8M90 70h-8M150 70h8M99 49l-6-6M141 91l6 6M141 49l6-6M99 91l-6 6"/></g>
+        </svg>
+      </div>
+      <div>
+        <p class="role">제국 해군 총사령관 · 여섯 기둥</p>
+        <h2>남부제독 에드가 윈슬로</h2>
+        <p class="lat">Admiral Edgar Winslow</p>
+        <p>남부 해운 귀족 윈슬로 백작가의 차남. 가업을 등지고 열다섯에 해군 사관학교에 들어가 검술과 전술 모두 수석으로 졸업했습니다. 해적 토벌과 해전에서 쌓은 공으로 20대 중반에 제국 유일의 제독 자리에 올랐으며, 여섯 기둥 가운데서도 가장 젊은 축에 속합니다.</p>
+        <p>지위를 가리지 않는 반말과 비웃음, 거리낌 없는 시비로 악명이 높습니다. 부하를 하인처럼 부리지만, 남이 자기 사람을 건드리면 끝까지 되갚는 제독이기도 합니다. 해적들 사이에서는 "한번 쫓기 시작하면 놓지 않는 자"로 통합니다.</p>
+        <dl>
+          <div><dt>나이</dt><dd>28세</dd></div>
+          <div><dt>소속</dt><dd>제국 해군</dd></div>
+          <div><dt>본부</dt><dd>벨마르 백색 요새</dd></div>
+          <div><dt>기함</dt><dd>벨라도나호</dd></div>
+          <div><dt>무기</dt><dd>사브르</dd></div>
+          <div><dt>호칭</dt><dd>제독 각하</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="sh">
+      <div><p class="lat">Imperial Navy</p><h2>제국 해군</h2></div>
+      <p>북부의 바다는 한 해의 절반 넘게 얼어붙고, 서부에는 해안이 거의 없으며, 중앙과 동부는 내륙입니다. 제국이 쓸 수 있는 바다는 남쪽의 청옥해뿐이기에 함대는 처음부터 남부에 자리 잡았고, 그 지휘관은 언제나 '남부제독'이라 불려 왔습니다.</p>
+    </div>
+    <div class="fleet">
+      <div class="top"><h3>남부제독 · 에드가 윈슬로</h3><span>제국에 단 한 명뿐인 제독. 황제가 직접 임명하고 언제든 해임할 수 있다.</span></div>
+      <div class="row">
+        <div class="fl"><h4>본함대</h4><p class="cmd">부제독 레오폴드 그레이브</p><p>전열함을 중심으로 한 주력 함대. 외국 함대와 대형 바다 마물을 상대하는 해전을 맡습니다.</p></div>
+        <div class="fl"><h4>순찰 함대</h4><p class="cmd">부제독 마리안 크로스</p><p>해적 토벌과 밀무역 단속, 연안 경비. 며칠에서 몇 주씩 바다를 떠도는 함대입니다.</p></div>
+        <div class="fl"><h4>호위 함대</h4><p class="cmd">부제독 세드릭 할로웨이</p><p>상단 선단과 외교 사절선을 목적지까지 지킵니다. 상단에게서 받는 호위료는 해군의 중요한 재원입니다.</p></div>
+      </div>
+    </div>
+
+    <div class="ship">
+      <svg viewBox="0 0 520 320" role="img" aria-label="흰 선체에 남색과 청록 띠를 두른 기함 벨라도나호">
+        <rect width="520" height="320" fill="#0e2e33"/>
+        <circle cx="420" cy="70" r="28" fill="#e2c271" opacity=".85"/>
+        <g fill="#f4f6f2"><path d="M180 70 L180 200 L110 200Z" opacity=".95"/><path d="M260 40 L260 200 L170 200Z"/><path d="M340 70 L340 200 L262 200Z" opacity=".95"/><path d="M264 50 L264 196 L330 196Z" opacity=".55"/></g>
+        <g stroke="#cdbb8c" stroke-width="3"><path d="M180 60v150M260 28v180M340 60v150"/></g>
+        <rect x="248" y="18" width="26" height="14" fill="#1f3a6e"/><circle cx="261" cy="25" r="4" fill="#e2c271"/>
+        <path d="M60 210 H460 L430 262 Q260 276 92 262Z" fill="#f4f6f2"/>
+        <path d="M66 222 H454" stroke="#1f3a6e" stroke-width="7"/><path d="M72 236 H448" stroke="#2a8a8a" stroke-width="5"/>
+        <g fill="#0e2e33"><circle cx="130" cy="248" r="4"/><circle cx="170" cy="250" r="4"/><circle cx="210" cy="251" r="4"/><circle cx="250" cy="251" r="4"/><circle cx="290" cy="251" r="4"/><circle cx="330" cy="250" r="4"/><circle cx="370" cy="248" r="4"/></g>
+        <path d="M0 272 Q40 262 80 272 T160 272 T240 272 T320 272 T400 272 T480 272 T560 272 V320 H0Z" fill="#17575b"/>
+        <path d="M0 290 Q40 282 80 290 T160 290 T240 290 T320 290 T400 290 T480 290 T560 290" fill="none" stroke="#2f7a7f" stroke-width="2"/>
+      </svg>
+      <div class="tx">
+        <p class="lat">Flagship Belladonna</p>
+        <h3>기함 벨라도나호</h3>
+        <p>남부 함대에서 가장 크고 빠른 전열함. 흰 선체에 남색과 청록의 띠를 둘렀습니다. 아름답지만 독을 품은 꽃의 이름은 제독이 직접 붙였습니다.</p>
+        <p>선미의 선장실은 해도와 작전 탁자, 침대 하나가 전부인 소박한 방이지만, 출항하면 제독의 집무실이자 작전실이자 숙소가 됩니다. 승조원들에게 벨라도나호 배치는 영광인 동시에 고생길입니다.</p>
+      </div>
+    </div>
+
+    <div class="places">
+      <div class="pc"><h4>군항 벨마르</h4><p>깊고 잔잔한 만 안쪽에 자리한 제국 최대의 군항. 만 입구 양쪽 절벽에 포대와 등대가 서 있고, 조선소와 보급 창고가 항구를 둘러쌉니다. 시민 대부분이 해군과 얽힌 일을 하는 해군의 도시입니다.</p></div>
+      <div class="pc"><h4>백색 요새</h4><p>벨마르 언덕 위, 햇빛에 하얗게 빛나는 해군 본부. 1층은 접견실과 행정실, 2층은 작전실과 통신실, 3층은 제독 집무실과 부관실입니다. 뒤편 계단은 군용 부두로 곧장 이어져 경보가 울리면 몇 분 안에 배에 오릅니다.</p></div>
+      <div class="pc"><h4>제독 집무실과 관저</h4><p>3층 끝 집무실 창으로는 군항과 함대, 만 입구의 등대까지 한눈에 들어옵니다. 언덕 위 관저는 회랑으로 본부와 이어져 있지만, 제독은 관저보다 창가 소파에서 잠드는 날이 더 많습니다.</p></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3 class="h3s">해군의 하루</h3>
+        <ol class="day">
+          <li><time>05:00</time><span>기상 나팔과 점호, 갑판과 막사 청소</span></li>
+          <li><time>07:00</time><span>아침 식사</span></li>
+          <li><time>08:00</time><span>연병장 깃발 게양식</span></li>
+          <li><time>09:00</time><span>작전실 정례 보고. 각 함대가 해적 동향과 호위 일정, 보급 현황을 제독에게 보고합니다.</span></li>
+          <li><time>오전</time><span>포술·검술·돛 조작 훈련</span></li>
+          <li><time>오후</time><span>선박 정비와 하역, 장교들은 서류와 계약·예산 업무</span></li>
+          <li><time>해 질 녘</time><span>깃발 하강과 저녁 식사, 비번 수병의 시가지 외출</span></li>
+          <li><time>22:00</time><span>소등 나팔. 망루와 야간 순찰선은 4시간 교대로 밤을 지킵니다.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="h3s">계급과 상징</h3>
+        <ul class="rank">
+          <li><i><b></b><b></b><b></b><b></b><b></b><b></b></i>남부제독</li>
+          <li><i><b></b><b></b><b></b><b></b><b></b></i>부제독</li>
+          <li><i><b></b><b></b><b></b><b></b></i>함장</li>
+          <li><i><b></b><b></b><b></b></i>부함장</li>
+          <li><i><b></b><b></b></i>사관 · 항해장, 포술장, 갑판장</li>
+          <li><i><b></b></i>부사관</li>
+          <li><i></i>수병</li>
+        </ul>
+        <div class="flags">
+          <figure>
+            <svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#17575b"/><g fill="none" stroke="#e2c271" stroke-width="4" stroke-linecap="round"><path d="M60 38v30M50 44h20M44 58q4 12 16 12t16-12"/></g><circle cx="60" cy="26" r="9" fill="#e2c271"/></svg>
+            <figcaption><b>해군기</b>청록 바탕에 금빛 닻과 태양. 태양은 황제를, 닻은 바다를 지키는 해군을 뜻합니다.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#1f3a6e"/><circle cx="60" cy="40" r="13" fill="#e2c271"/><g stroke="#e2c271" stroke-width="3" stroke-linecap="round"><path d="M60 19v-6M60 61v6M39 40h-6M81 40h6M45 25l-4-4M75 55l4 4M75 25l4-4M45 55l-4 4"/></g></svg>
+            <figcaption><b>제독기</b>남색 바탕에 금빛 태양 하나. 제독이 탄 배에만 오릅니다. 해적들 사이에는 이 깃발이 보이면 도망치라는 말이 있습니다.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="sea">
+      <svg viewBox="0 0 560 340" role="img" aria-label="남부 해역 지도">
+        <path d="M0 0 H560 V70 Q520 92 470 80 Q420 70 380 96 Q330 120 280 102 Q230 86 180 104 Q120 122 70 98 Q30 80 0 92Z" fill="#e7ece6"/>
+        <g fill="#e2c271" stroke="#0e2e33" stroke-width="2"><circle cx="70" cy="96" r="6"/><circle cx="200" cy="100" r="7"/><circle cx="330" cy="110" r="6"/></g>
+        <g font-family="Pretendard,sans-serif" font-size="14" fill="#15272b" font-weight="600" text-anchor="middle"><text x="70" y="70">해안 요새</text><text x="200" y="76">벨마르</text><text x="330" y="86">솔렌</text></g>
+        <ellipse cx="210" cy="164" rx="22" ry="10" fill="#e7ece6"/>
+        <g fill="#e7ece6"><circle cx="460" cy="150" r="7"/><circle cx="484" cy="168" r="5"/><circle cx="446" cy="176" r="6"/><circle cx="500" cy="140" r="4"/><circle cx="470" cy="190" r="4"/></g>
+        <ellipse cx="470" cy="166" rx="56" ry="38" fill="#ffffff" opacity=".16"/>
+        <path d="M330 118 Q350 210 400 300" fill="none" stroke="#e2c271" stroke-width="2.5" stroke-dasharray="8 6"/>
+        <path d="M360 310 Q420 288 500 304 Q540 312 560 300 V340 H330Z" fill="#e7ece6"/>
+        <circle cx="70" cy="280" r="40" fill="#0a1c1f" opacity=".8"/>
+        <g font-family="Pretendard,sans-serif" font-size="13" fill="#e6f0ed" text-anchor="middle"><text x="210" y="194">카렌 섬</text><text x="470" y="222">안개 군도</text><text x="70" y="284">검은 해역</text><text x="395" y="250" fill="#f3d991">황금 항로</text></g>
+        <text x="450" y="330" font-family="Noto Serif KR,serif" font-size="15" font-weight="700" fill="#15272b" text-anchor="middle">타르시스 해양왕국</text>
+        <text x="220" y="250" font-family="Noto Serif KR,serif" font-size="22" font-weight="700" fill="#cfe6e2" text-anchor="middle" opacity=".7">청옥해</text>
+      </svg>
+      <div class="tx">
+        <h3 class="h3s">남부 해역</h3>
+        <dl>
+          <div><dt>황금 항로</dt><dd>솔렌에서 타르시스 해양왕국까지. 제국 해상 무역 대부분이 이 길을 지납니다.</dd></div>
+          <div><dt>카렌 섬</dt><dd>벨마르 앞바다의 해군 전진 기지이자 보급항.</dd></div>
+          <div><dt>안개 군도</dt><dd>안개가 걷히지 않는 섬과 암초의 미로. 해적들의 은신처입니다.</dd></div>
+          <div><dt>검은 해역</dt><dd>물빛이 유난히 검고 마물이 출몰하는 남서쪽 먼바다. 상선은 반드시 돌아갑니다.</dd></div>
+          <div><dt>타르시스 해양왕국</dt><dd>바다 건너의 섬나라. 지금은 휴전과 교역 협정을 맺었지만, 제국 해군에게는 가장 현실적인 가상 적국입니다.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#people{background:var(--paper);border-top:1px solid var(--line)}
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+.pp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.pp .av{width:64px;height:64px;border-radius:50%;background:var(--ac);display:grid;place-items:center;color:#fff;font:700 24px "Noto Serif KR",serif}
+.pp .t{font-size:14px;color:var(--teal);font-weight:700;margin:0 0 2px}
+.pp h4{font-size:21px;margin-bottom:8px}
+.pp p{font-size:15.5px;color:var(--mute);margin:0}
+@media(max-width:960px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ppl{grid-template-columns:minmax(0,1fr)}}
+.fam{margin-top:clamp(48px,6vw,80px);background:var(--bg);border-radius:20px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px)}
+.fam h3{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+.fam .lat{color:var(--gold);margin:0 0 6px}
+.fam ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.fam li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:15.5px}
+.fam li b{font-family:"Noto Serif KR",serif;font-size:17px}
+.fam li small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:820px){.fam{grid-template-columns:minmax(0,1fr)}.fam li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="people">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="lat">People of the South</p><h2>남부의 사람들</h2></div>
+      <p>제독의 곁을 지키는 사람들, 그리고 제독을 지켜보는 사람들.</p>
+    </div>
+    <div class="ppl">
+      <div class="pp" style="--ac:#4b5a5e"><div class="av">레</div><div><p class="t">본함대 부제독</p><h4>레오폴드 그레이브</h4><p>30년 넘게 바다를 지킨 50대 노장. 젊은 제독의 임명에 가장 노골적으로 반대했지만, 해전에서 그의 실력을 본 뒤로는 이맛살을 찌푸릴지언정 명령은 정확히 따릅니다. 제독 부재 시 본부를 맡는 서열 1위입니다.</p></div></div>
+      <div class="pp" style="--ac:#9a5a2e"><div class="av">마</div><div><p class="t">순찰 함대 부제독</p><h4>마리안 크로스</h4><p>남부 어촌의 평민으로 태어나 수병에서 부제독까지 오른 입지전적 인물. 해적들은 그녀를 '바다 사냥개'라 부릅니다. 회의 때마다 제독과 말싸움을 벌이지만 손발만큼은 누구보다 잘 맞습니다.</p></div></div>
+      <div class="pp" style="--ac:#8a7a3a"><div class="av">세</div><div><p class="t">호위 함대 부제독</p><h4>세드릭 할로웨이</h4><p>중앙 자작가 출신의 사교가. 늘 온화하게 웃으며 남부 상단과 황도 귀족 양쪽에 넓은 인맥을 둡니다. 중앙에 해군 사정을 흘린다는 소문이 있어, 제독은 그를 쓸모 있게 여기면서도 완전히 믿지는 않습니다.</p></div></div>
+      <div class="pp" style="--ac:#17575b"><div class="av">루</div><div><p class="t">벨라도나호 함장</p><h4>루카스 베인</h4><p>제독과 같은 스물여덟, 사관학교 동기. 생도 시절부터 제독의 독설을 웃어넘긴 거의 유일한 사람입니다. 사석에서는 이름을 부르고 공석에서는 철저히 '제독 각하'라 부르는, 제독이 배 위에서 가장 믿는 사람입니다.</p></div></div>
+      <div class="pp" style="--ac:#2b2f33"><div class="av">하</div><div><p class="t">제독 관저 집사</p><h4>하워드</h4><p>20년 넘게 관저를 지키며 세 명의 제독을 모신 노집사. 제독이 집무실 소파에서 밤을 새우면 아침마다 갈아입을 옷과 식사를 들고 찾아옵니다. 해군 본부의 오래된 비밀을 누구보다 많이 알고 있습니다.</p></div></div>
+      <div class="pp" style="--ac:#a2402e"><div class="av">헬</div><div><p class="t">해군 군의관</p><h4>헬렌 마시</h4><p>의무실의 책임자. 치료와 잔소리를 함께 퍼붓는 실력자로, 계급에 관계없이 환자는 환자로 대합니다. 제독이라도 다쳐 오면 침상에 눕혀 꾸짖는, 제독이 말로 이기지 못하는 몇 안 되는 사람입니다.</p></div></div>
+    </div>
+
+    <div class="fam">
+      <div>
+        <p class="lat">House Winslow</p>
+        <h3>윈슬로 백작가</h3>
+        <p>상업 항구 솔렌을 다스리는 해운 귀족. 대형 상단과 조선소, 상선단을 거느리고 남부 해상 무역의 큰 몫을 쥐고 있습니다. 가문 출신이 해군 총사령관이 되면서 중앙은 해군이 윈슬로 상단의 이익을 지켜 준다고 의심하고, 가문은 실제로 제독의 이름을 이용하려 합니다. 제독은 그 손길에 번번이 선을 긋습니다.</p>
+      </div>
+      <ul>
+        <li><b>알버트 윈슬로<small>현 가주, 백작</small></b><span>상단과 조선소를 키워 낸 냉정한 사업가. 자식들을 가문의 도구로 여기며, 아들이 해군에 들어갔을 때 크게 부딪혔습니다.</span></li>
+        <li><b>레이먼드 윈슬로<small>장남, 31세</small></b><span>가문의 후계자. 온화하지만 아버지 앞에서는 늘 한발 물러섭니다.</span></li>
+        <li><b>클라라 윈슬로<small>막내, 19세</small></b><span>막 사교계에 데뷔했습니다. 가족 모두에게 냉소적인 제독이 유일하게 말이 물러지는 상대입니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#bonds{background:var(--deep);color:#eef2ee}
+#bonds .sh .lat{color:#e2c271}#bonds .sh p{color:#a9bdb9}
+.bonds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.bd{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;border-left:5px solid var(--pc)}
+.bd .k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bd h4{font-size:22px;color:#fff}
+.bd .tag{font-size:13px;color:#1a1a1a;background:var(--pc2,#e2c271);padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+.bd .call{font-size:14px;color:#a9c1bc;margin:0 0 10px}
+.bd .call b{color:#f0d68e;font-weight:600}
+.bd p{font-size:15.5px;color:#d3dfdb;margin:0}
+.rumor{margin-top:28px;border:1px dashed rgba(226,194,113,.5);border-radius:16px;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.rumor svg{width:64px;height:64px}
+.rumor h4{font-size:20px;color:#f0d68e;margin-bottom:6px}
+.rumor p{margin:0;color:#c9d8d4;font-size:15.5px}
+@media(max-width:560px){.rumor{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep2);color:#7f9a95;text-align:center;padding:36px 18px;font-size:14px}
+footer b{display:block;font-family:Cinzel,serif;color:#e2c271;font-size:18px;margin-bottom:6px}
+</style>
+<section class="band" id="bonds">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="lat">Bonds</p><h2>남부제독과 다섯 기둥</h2></div>
+      <p>같은 제국을 떠받치는 기둥이라 해서 같은 편은 아닙니다. 에드가 윈슬로가 나머지 다섯 기둥을 대하는 방식.</p>
+    </div>
+    <div class="bonds">
+      <article class="bd" style="--pc:#b3263f"><div class="k"><h4>이네스 드 아르카디아</h4><span class="tag">거슬리는 상대</span></div><p class="call">공석에서는 <b>전하</b>, 사석에서는 <b>황태녀</b></p><p>해군 보고서를 가장 꼼꼼히 읽는 사람. '곧 처리하겠다'고 쓰면 반드시 날짜를 묻습니다. 어떤 비꼼에도 무심한 얼굴로 응수해 도발이 통하지 않는 몇 안 되는 상대이며, 해군 예산의 열쇠를 쥔 차기 황제입니다. 시비는 걸어도, 일을 제대로 하는 사람이라는 점은 인정합니다.</p></article>
+      <article class="bd" style="--pc:#3e5f86"><div class="k"><h4>세베린 레이븐크레스트</h4><span class="tag">예산의 라이벌</span></div><p class="call">면전에서는 <b>대공</b>, 뒤에서는 <b>북부 곰</b></p><p>매년 귀족회의에서 군 예산을 두고 정면으로 부딪히는 사이. 아무리 시비를 걸어도 품위 있는 존댓말로 담담히 받아넘기는 것이 가장 짜증 나는 점입니다. 고리타분한 아저씨 취급을 하면서도 북부 국경을 지켜 온 전공만은 인정하고, 그 앞에서는 말이 조금 짧아집니다.</p></article>
+      <article class="bd" style="--pc:#b9792f"><div class="k"><h4>자하르 바르가스</h4><span class="tag">사업 파트너</span></div><p class="call"><b>자하르</b>, 혹은 <b>용병 나부랭이</b></p><p>상단 호위와 용병 해상 수송 계약으로 얽힌 사이. 만나면 욕과 비아냥이 오가지만 술자리는 의외로 잘 맞습니다. "명분이 밥이라도 먹여주나?"에 가장 공감하는 기둥이 바로 에드가. 계약은 지킬 사람이라고 믿지만, 그 뒤에 설 편은 믿지 않기에 계약서만큼은 늘 꼼꼼히 씁니다.</p></article>
+      <article class="bd" style="--pc:#6a7fd0"><div class="k"><h4>카시엘</h4><span class="tag">단골과 흥정</span></div><p class="call"><b>마탑주</b>, 혹은 외모만 보고 <b>꼬맹이</b></p><p>함선의 바람 마도구와 결계석을 사들이는 마탑의 단골. 둘 다 나른하고 능글맞아 대화는 늘 말장난과 신경전으로 흐릅니다. 값을 깎을 때는 카시엘이 좋아하는 타르시스산 설탕 과자를 꺼냅니다. 황실의 간섭을 싫어한다는 점에서는 은근히 같은 편입니다.</p></article>
+      <article class="bd" style="--pc:#d8b24f"><div class="k"><h4>루시안 에버하트</h4><span class="tag">가장 싫은 상대</span></div><p class="call">면전에서는 <b>성기사단장</b>, 뒤에서는 <b>가면</b></p><p>누구에게나 온화한 그 미소가 계산이라는 것을 꿰뚫어 보기에, 여섯 기둥 중 가장 대놓고 싫어합니다. 중앙 귀족의 겉치레를 상징하는 사람이지만, 바다 마물과 저주 앞에서는 신성력이 필요해 마지못해 손을 잡습니다. 자신의 숨은 비밀을 눈치챌 사람이 있다면 그일 거라 경계합니다.</p></article>
+    </div>
+    <div class="rumor">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 Q32 6 58 30 Q32 42 6 30Z" fill="none" stroke="#e2c271" stroke-width="2.5"/><path d="M14 30 Q20 24 26 30 M38 30 Q44 24 50 30" stroke="#e2c271" stroke-width="2.5" fill="none"/><path d="M32 40 v14 M24 54 h16" stroke="#e2c271" stroke-width="2.5"/></svg>
+      <div><h4>황도에서 온 그림자, 로셸 후작 부인</h4><p>황도 사교계의 중심, 비비안 로셸. 남편을 여의고 막대한 재산과 자유를 손에 넣은 와인빛 머리의 미망인은 검은 레이스 부채 너머로 사람을 장난감처럼 다룹니다. 그녀가 남부의 누군가와 얽혀 있었다는 사실은, 아직 아무도 모릅니다.</p></div>
+    </div>
+  </div>
+</section>
+<footer><b>Arcadia</b>아르카디아 제국 공동 세계관 · 여섯 기둥 소개</footer>
+
+<style>
+/* 로판 장식 레이어: 금박 테두리, 필기체 제목, 반짝이, 와인빛 밤 */
+:root{--cTL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-width='1.6'%3E%3Cpath d='M3 37V13Q3 3 13 3h24'/%3E%3Cpath d='M9 30V16q0-7 7-7h14'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.6' fill='%23c9a24b'/%3E%3C/svg%3E");--cTR:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(90 20 20)'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-width='1.6'%3E%3Cpath d='M3 37V13Q3 3 13 3h24'/%3E%3Cpath d='M9 30V16q0-7 7-7h14'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.6' fill='%23c9a24b'/%3E%3C/g%3E%3C/svg%3E");--cBR:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(180 20 20)'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-width='1.6'%3E%3Cpath d='M3 37V13Q3 3 13 3h24'/%3E%3Cpath d='M9 30V16q0-7 7-7h14'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.6' fill='%23c9a24b'/%3E%3C/g%3E%3C/svg%3E");--cBL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(270 20 20)'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-width='1.6'%3E%3Cpath d='M3 37V13Q3 3 13 3h24'/%3E%3Cpath d='M9 30V16q0-7 7-7h14'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.6' fill='%23c9a24b'/%3E%3C/g%3E%3C/svg%3E");--flour:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-width='1.4'%3E%3Cpath d='M4 12h82M154 12h82'/%3E%3Cpath d='M86 12c8-10 20-10 24 0c-4 6-13 6-15 0M154 12c-8-10-20-10-24 0c4 6 13 6 15 0'/%3E%3C/g%3E%3Cpath d='M120 2l7 10-7 10-7-10z' fill='%23c9a24b'/%3E%3Ccircle cx='4' cy='12' r='2' fill='%23c9a24b'/%3E%3Ccircle cx='236' cy='12' r='2' fill='%23c9a24b'/%3E%3C/svg%3E");--lat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 2L58 30L30 58L2 30Z' fill='none' stroke='%23c9a24b' stroke-opacity='.13'/%3E%3Cpath d='M30 24l2 6-2 6-2-6z' fill='%23c9a24b' fill-opacity='.18'/%3E%3C/svg%3E");--wine:#2c0d19;--wine2:#16060b}
+body{background-image:var(--lat);background-size:60px}
+/* 내비 */
+.nav{background:rgba(24,6,12,.92);border-bottom:1px solid rgba(227,196,122,.45)}
+.nav b{font-family:"Cinzel Decorative",serif;background:linear-gradient(180deg,#fff1c4,#c9a24b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{color:#ecdcc6}
+/* 히어로 */
+.hero{position:relative;background:radial-gradient(60% 55% at 74% 22%,rgba(225,120,150,.32),transparent 65%),radial-gradient(120% 90% at 70% 0%,#5e1a33 0%,#2c0d19 52%,#140409 100%)}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid rgba(227,196,122,.5);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:8px;pointer-events:none;background:var(--cTL) top left/64px no-repeat,var(--cTR) top right/64px no-repeat,var(--cBL) bottom left/64px no-repeat,var(--cBR) bottom right/64px no-repeat}
+.hero .wrap{position:relative;z-index:1}
+.hero .lat{font-family:"Pinyon Script",cursive;font-size:clamp(30px,3.6vw,44px);color:#f2d690;margin:0 0 4px;line-height:1.1}
+.hero h1{background:linear-gradient(180deg,#fff6d8 0%,#f0d388 40%,#b8892c 62%,#f6e2a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(227,196,122,.35))}
+.hero .sub{color:#f6d9c6}
+.hero p.lead{color:#e0c8c4}
+.cta a:first-child{background:linear-gradient(180deg,#fbe9b6,#d4ac55 55%,#b08530);color:#2c0d19;box-shadow:0 8px 24px -8px rgba(227,196,122,.6)}
+.cta a:last-child{border-color:rgba(242,214,144,.6);color:#f6e6c4}
+.spark{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.spark i{position:absolute;width:10px;height:10px;background:#fff3cf;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 3.4s ease-in-out infinite;opacity:.2}
+.spark b{position:absolute;top:-20px;width:12px;height:9px;border-radius:12px 0 12px 0;background:#f2a9bb;opacity:.7;animation:fall 14s linear infinite}
+@keyframes tw{50%{opacity:1;transform:scale(1.5) rotate(20deg)}}
+@keyframes fall{to{transform:translate(-80px,110vh) rotate(540deg)}}
+/* 장 제목 */
+.sh{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.sh .lat{font-family:"Pinyon Script",cursive;font-size:clamp(32px,4vw,46px);color:var(--gold);margin:0;line-height:1.1}
+.sh h2::after{content:"";display:block;width:min(240px,70vw);height:24px;margin:16px auto 6px;background:var(--flour) center/contain no-repeat}
+.sh p{max-width:42em;margin-top:6px}
+#world .sh h2,#navy .sh h2,#people .sh h2,.adm h2,.capital h3,.fam h3,.h3s{color:light-dark(#5a1630,#f0d69a)}
+#world,#navy,#people{background-color:var(--bg);background-image:var(--lat);background-size:60px}
+/* 금박 카드 */
+.rg,.fl,.pc,.capital,.fam,.bd,.sea,.stage,.ship{position:relative}
+.rg::after,.fl::after,.pc::after,.capital::after,.fam::after,.bd::after,.sea::after,.stage::after,.ship::after{content:"";position:absolute;inset:6px;pointer-events:none;z-index:2;border-radius:inherit;background:var(--cTL) top left/30px no-repeat,var(--cTR) top right/30px no-repeat,var(--cBL) bottom left/30px no-repeat,var(--cBR) bottom right/30px no-repeat}
+.regions{gap:16px;background:none;border:0;overflow:visible;border-radius:0}
+.rg{border-radius:16px;border:1px solid var(--line);background:var(--paper);box-shadow:0 14px 34px -22px rgba(90,22,48,.55);padding:30px 24px 26px}
+.rg i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--rc) 45%);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px #c9a24b}
+.order h3{border-top:0;padding-top:0;display:flex;align-items:center;gap:10px}
+.order h3::before{content:"";width:10px;height:10px;background:#c9a24b;transform:rotate(45deg);flex:none}
+.capital,.fam,.sea,.pc,.fl{box-shadow:0 14px 34px -24px rgba(90,22,48,.5)}
+.capital svg{background:#2c0d19}
+.capital li b,.fam li b{color:light-dark(#5a1630,#f0d69a)}
+/* 여섯 기둥 */
+#pillars,#bonds{background:radial-gradient(70% 50% at 50% 0%,rgba(140,35,70,.55),transparent 70%),var(--lat),linear-gradient(180deg,#2c0d19,#16060b);background-size:auto,60px,auto}
+#pillars .sh .lat,#bonds .sh .lat{color:#f2d690}
+#pillars .sh h2,#bonds .sh h2{background:linear-gradient(180deg,#fff6d8,#e3c47a 55%,#b8892c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pillars .sh p,#bonds .sh p{color:#dcc6c2}
+.pick button{border-radius:999px 999px 18px 18px;border:1px solid rgba(227,196,122,.35);background:linear-gradient(180deg,rgba(255,236,210,.08),rgba(255,236,210,.02));color:#ecdcc6;padding:18px 8px 14px}
+.pick button[aria-selected=true]{background:linear-gradient(180deg,#fbe9b6,#d4ac55 60%,#a9802f);color:#2c0d19;border-color:#fbe9b6;box-shadow:0 0 28px rgba(227,196,122,.4)}
+.stage{background:linear-gradient(135deg,rgba(255,236,210,.08),rgba(255,236,210,.02));border:1px solid rgba(227,196,122,.45);overflow:visible}
+.crest{position:relative;border-radius:20px 0 0 20px;background:radial-gradient(80% 70% at 50% 35%,var(--pc),#2c0d19 85%)}
+.crest::before{content:"";position:absolute;inset:20px;border:2px solid rgba(246,227,168,.75);border-radius:999px 999px 14px 14px;box-shadow:inset 0 0 0 7px rgba(246,227,168,.1);pointer-events:none}
+.crest svg{width:min(48%,170px)!important;padding:9%;border-radius:50%;border:2px solid rgba(246,227,168,.85);background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);color:#fff5d8!important;position:relative}
+.crest .q{color:#f8e3b0;position:relative;padding:0 28px}
+.info .role{color:#f2d690}
+.info h3{background:linear-gradient(180deg,#fff6d8,#e3c47a 55%,#c08f35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.info .lat{font-family:"Pinyon Script",cursive;font-size:28px;color:#e3c47a;margin:2px 0 18px}
+.facts{background:rgba(227,196,122,.25)}.facts div{background:#2a0f1b}.facts dt{color:#c9a9a0}
+.info p{color:#ead9d2}
+@media(max-width:820px){.crest{border-radius:20px 20px 0 0}}
+/* 제국 해군 */
+.adm .seal{box-shadow:0 20px 50px -24px rgba(14,46,51,.8)}
+.adm .seal::before{content:"";position:absolute;inset:14px;border:1px solid rgba(227,196,122,.55);border-radius:12px}
+.adm .seal::after{content:"";position:absolute;inset:8px;background:var(--cTL) top left/44px no-repeat,var(--cTR) top right/44px no-repeat,var(--cBL) bottom left/44px no-repeat,var(--cBR) bottom right/44px no-repeat}
+.adm .lat{font-family:"Pinyon Script",cursive;font-size:30px;color:var(--gold);margin:0 0 18px}
+.fleet .top{background:linear-gradient(135deg,#123c42,#0e2e33);border:1px solid rgba(227,196,122,.5)}
+.fleet .top h3{color:#f2d690}
+.fl{border-top:1px solid var(--line);border-radius:16px}
+.fl h4{color:light-dark(#5a1630,#f0d69a)}
+.ship{border:1px solid rgba(227,196,122,.45)}
+.ship .lat{font-family:"Pinyon Script",cursive;font-size:30px;color:#f2d690}
+.ship h3{color:#fbe9b6}
+.capital .lat,.fam .lat{font-family:"Pinyon Script",cursive;font-size:28px}
+.day time{color:var(--gold)}
+.pc h4{color:light-dark(#5a1630,#f0d69a)}
+/* 사람들 */
+.pp .av{box-shadow:0 0 0 3px var(--bg),0 0 0 5px #c9a24b,0 10px 20px -10px rgba(0,0,0,.5)}
+.pp .t{color:var(--gold)}
+/* 관계 */
+.bd{background:linear-gradient(160deg,rgba(255,236,210,.08),rgba(255,236,210,.02));border:1px solid rgba(227,196,122,.3);border-top:3px solid var(--pc)}
+.bd h4{color:#fbe9b6}
+.bd .tag{background:linear-gradient(180deg,#fbe9b6,#d4ac55);color:#2c0d19}
+footer{background:#16060b;border-top:1px solid rgba(227,196,122,.35);color:#a88f8a}
+footer b{font-family:"Pinyon Script",cursive;font-size:38px;font-weight:400;color:#e3c47a}
+</style>
+
+<script>
+{
+const P = [
+  {n:'세베린 레이븐크레스트',l:'Severin Ravencrest',r:'북부대공',s:'북부',c:'#3e5f86',
+   q:'말보다 먼저 움직이는, 북부의 방패',
+   f:[['나이','38세'],['신장','196cm'],['영지','프로스트샤이어'],['가문','레이븐크레스트 대공가']],
+   d:['레이븐크레스트 대공가의 대공이자 북부 국경 방어를 이끄는 제국 최강 육군의 수장. 거구에 흑발, 고양이처럼 길고 매서운 적안을 지녔고 콧잔등과 뺨에는 칼자국이, 온몸에는 전장의 흉터가 남아 있습니다.','냉정하고 과묵하며 무엇이든 진지하게 최선을 다합니다. 강한 자에게는 강하고 약한 자에게는 한없이 부드러우며, 사용인에게까지 존댓말을 쓰고 욕설 한마디 입에 올리지 않습니다. 사랑에 빠지면 오직 한 사람에게 자신을 바치는 사람입니다.'],
+   icon:'<g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M24 6l-4 4M24 6l4 4M24 42l-4-4M24 42l4-4"/></g>'},
+  {n:'에드가 윈슬로',l:'Edgar Winslow',r:'남부제독',s:'남부',c:'#2a8a8a',
+   q:'한번 쫓기 시작하면 놓지 않는 바다의 사냥꾼',
+   f:[['나이','28세'],['직위','제국 해군 총사령관'],['본부','벨마르'],['무기','사브르']],
+   d:['윈슬로 백작가의 차남. 가업을 거부하고 열다섯에 해군 사관학교에 들어가 수석으로 졸업했으며, 해적 토벌과 해전의 공으로 20대 중반에 제독이 되었습니다. 잿빛 애쉬 블론드에 반쯤 내리깐 흑회색 눈, 흰 해군 정복 위에 남색과 청록의 망토를 두르고 가슴에는 태양 훈장을 답니다.','마법 없이 사브르 하나로 싸우는 검사. 누구에게나 반말을 쓰고 시비와 비웃음이 몸에 밴 까칠한 제독이지만, 자기 사람을 건드린 자에게는 끝까지 되갚습니다. 북부와는 예산을, 중앙과는 가문 상단의 이해충돌 의혹을 두고 늘 부딪힙니다.'],
+   icon:'<circle cx="24" cy="13" r="6" fill="currentColor"/><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 20v22M16 25h16M10 34q2 9 14 9t14-9"/></g>'},
+  {n:'자하르 바르가스',l:'Zahar Vargas',r:'서부용병왕',s:'서부',c:'#b9792f',
+   q:'"명분이 밥이라도 먹여주나?"',
+   f:[['신장','198cm'],['세력','서부 용병 연합'],['무기','거대한 곡검'],['칭호','용병왕']],
+   d:['서부의 용병단들을 하나로 묶어 연합 계약과 작전을 조율하는 용병왕. 황실의 작위가 아니라 용병들이 실력과 전과로 인정한 칭호입니다. 구릿빛 피부에 녹안, 한 갈래를 가늘게 땋은 짙은 갈색 장발, 가슴의 X자 흉터. 낡은 모래색 로브 차림으로 등에는 거대한 곡검을 멥니다.','호방하고 능청스러우며 욕설과 농담이 섞인 반말을 씁니다. 명분과 체면보다 실익이 먼저인 기회주의자로, 돈과 권력에 대한 욕심을 숨기지 않습니다. 맺은 계약은 반드시 지키지만, 그다음 누구 편에 설지는 스스로 정합니다.'],
+   icon:'<g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M14 40 Q10 18 32 6 Q22 22 26 40"/><path d="M10 40h20"/></g>'},
+  {n:'카시엘',l:'Kasiel',r:'동부 마탑주',s:'동부',c:'#6a7fd0',
+   q:'나이도, 과거도 알려지지 않은 마탑의 천재',
+   f:[['나이','불명 (외견 18세 전후)'],['신장','173cm'],['애칭','시엘'],['분야','마법 · 마검술']],
+   d:['동부 마탑을 이끄는 천재 마법사이자 보기 드문 마검사. 목덜미를 덮는 은백색 머리와 맑은 벽안, 나른한 눈매. 흰 레이스 셔츠에 검은 조끼, 은빛 자수 망토를 걸칩니다. 순백의 다중 마법진과 고대 술식을 다루는 압도적인 마력의 소유자입니다.','게으르고 능글맞은 괴짜. 귀찮은 일은 부하에게 넘기고 낮잠과 달콤한 디저트를 즐기지만, 연구와 전투 앞에서는 누구보다 냉철해집니다. 황실과 귀족의 간섭을 귀찮아하며 마탑의 독립을 무엇보다 중히 여깁니다.'],
+   icon:'<circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2.5" fill="none"/><g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="M24 9 L37 31 H11Z"/><path d="M24 39 L11 17 H37Z"/></g>'},
+  {n:'루시안 에버하트',l:'Lucian Everhart',r:'중앙성기사단장',s:'중앙',c:'#d8b24f',
+   q:'누구에게나 온화한, 제국의 성검',
+   f:[['나이','30세'],['가문','에버하트 공작가'],['별칭','제국의 성검'],['힘','신성력 · 검술']],
+   d:['황도와 황실을 수호하는 중앙성기사단의 단장. 뛰어난 신성력과 우아하고 정교한 검술, 냉철한 판단력으로 제국 최정예를 이끕니다. 허리까지 내려오는 백금발과 선명한 황금빛 눈, 백색과 샴페인 골드의 갑옷에 흰 망토를 두릅니다.','신분을 가리지 않고 예의 바르고 다정해 모두의 신뢰와 호감을 삽니다. 그러나 그 여유로운 미소 뒤에는 타인의 감정과 이해관계를 재빠르게 읽어 내는 차갑고 계산적인 내면이 있으며, 속내는 좀처럼 드러내지 않습니다.'],
+   icon:'<g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 4v30M14 30h20M24 34v8"/><path d="M20 4h8"/></g>'},
+  {n:'이네스 드 아르카디아',l:'Inés de Arcadia',r:'황태녀 · 제국의 계승자',s:'중앙',c:'#b3263f',
+   q:'보고서의 "곧"에는, 날짜가 필요합니다',
+   f:[['나이','29세'],['신장','178cm'],['호칭','이네스 전하'],['무기','레이피어']],
+   d:['제국의 공식 황위 계승자. 현 황제 아래에서 국정과 외교에 참여하며, 그 힘은 군사나 마법이 아닌 계승권이 지닌 정치적 무게에서 나옵니다. 허리까지 굽이치는 루비빛 머리와 샴페인빛 눈, 흰 제복에 짙은 적색 망토를 두르고 왼쪽 허리에 레이피어를 찹니다.','말수 적고 무심한 얼굴 뒤로 날카로운 관찰력과 다정함을 숨긴 사람. 작은 불편을 조용히 챙기고, 위급할 땐 짧게 지시한 뒤 직접 움직입니다. 황위를 향한 야심을 숨기지 않으며, 새벽 훈련과 바삭한 빵 끝을 좋아합니다. 가까워지면 의외로 짓궂어집니다.'],
+   icon:'<g stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 36 L6 14 L16 24 L24 8 L32 24 L42 14 L40 36Z"/><path d="M8 42h32"/></g>'}
+];
+const pick = document.getElementById('pick'), stage = document.getElementById('stage');
+pick.innerHTML = P.map((p,i)=>`<button role="tab" id="pt${i}" aria-selected="false" style="--pc:${p.c}"><svg viewBox="0 0 48 48">${p.icon}</svg>${p.n.split(' ')[0]}</button>`).join('');
+const btns = [...pick.querySelectorAll('button')];
+function sel(i, focus){
+  const p = P[i];
+  btns.forEach((b,j)=>{b.setAttribute('aria-selected', j===i); b.tabIndex = j===i?0:-1;});
+  if (focus) btns[i].focus();
+  stage.style.setProperty('--pc', p.c);
+  stage.setAttribute('aria-labelledby','pt'+i);
+  stage.innerHTML = `<div class="crest"><svg viewBox="0 0 48 48" style="color:#fff">${p.icon}</svg><p class="q">${p.q}</p></div>
+  <div class="info"><p class="role">${p.r} · ${p.s}</p><h3>${p.n}</h3><p class="lat">${p.l}</p>
+  <dl class="facts">${p.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${p.d.map(x=>`<p>${x}</p>`).join('')}</div>`;
+}
+btns.forEach((b,i)=>b.addEventListener('click',()=>sel(i)));
+pick.addEventListener('keydown',e=>{const i=btns.indexOf(document.activeElement);if(i<0)return;
+  if(e.key==='ArrowRight'){e.preventDefault();sel((i+1)%P.length,true)} if(e.key==='ArrowLeft'){e.preventDefault();sel((i+P.length-1)%P.length,true)}});
+sel(1);
+}
+</script>
+</body>
+</html>
